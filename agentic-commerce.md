@@ -33,7 +33,7 @@ substitutes one for the other is wrong in a way that reaches a regulator.
 ## What changes when there is no human backstop
 
 Our checkout-time engine has a documented, deliberate posture: [fail open](failsafe.html).
-If the engine times out, the order proceeds flagged for review. That is correct — a
+If the engine times out, the sale proceeds and the shipment is held for review. That is correct — a
 merchant should never lose revenue to *our* downtime, and a person reviews the order
 before anything ships.
 
@@ -47,7 +47,7 @@ underneath them — that a human sees the result — no longer holds.
 | | At checkout (order exists) | Pre-sale (no order yet) |
 |---|---|---|
 | **Missing age signal** | A hard block. The order exists; the safe move is to stop it. | `requires_buyer_input`. The honest answer is "not yet", not "no". |
-| **Timeout** | `QUARANTINE`: the sale completes and a live merchant's shipment is held for review. Revenue is never blocked by our downtime. | `retry` — the absence of a verdict. No path from a failed dependency to a positive answer. |
+| **Timeout** | The sale may proceed and a live merchant's shipment is held for review; a destination already known to prohibit shipping stays blocked. Revenue is never blocked by our downtime. | `retry` — the absence of a verdict. No path from a failed dependency to a positive answer. |
 
 ## One status. Five values. Nothing to interpret.
 

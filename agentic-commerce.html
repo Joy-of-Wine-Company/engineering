@@ -140,7 +140,7 @@
     <p style="margin-top:14px; font-size:14.5px; color:var(--muted); max-width:62ch">A generic “does wine ship to Virginia” lookup answers none of them. An agent that substitutes one for the other is wrong in a way that reaches a regulator.</p>
 
     <h2>What changes when there is no human backstop</h2>
-    <p style="font-size:14.5px; color:var(--muted); max-width:62ch">Our checkout-time engine has a documented, deliberate posture: <a href="failsafe.html">fail open</a>. If the engine times out, the order proceeds flagged for review. That is correct — a merchant should never lose revenue to <i>our</i> downtime, and a person reviews the order before anything ships.</p>
+    <p style="font-size:14.5px; color:var(--muted); max-width:62ch">Our checkout-time engine has a documented, deliberate posture: <a href="failsafe.html">fail open</a>. If the engine times out, the sale proceeds and the shipment is held for review. That is correct — a merchant should never lose revenue to <i>our</i> downtime, and a person reviews the order before anything ships.</p>
     <p style="font-size:14.5px; color:var(--muted); max-width:62ch">Move that same behaviour in front of an agent and it stops being safe. There is no review queue. There is no person. A permissive answer during an outage becomes a recommendation to buy a bottle that cannot lawfully be delivered, and nothing downstream catches it.</p>
     <p style="font-size:14.5px; color:var(--muted); max-width:62ch"><b style="color:var(--ink)">So two behaviours invert.</b> Not because the old ones were wrong, but because the assumption underneath them — that a human sees the result — no longer holds.</p>
 
@@ -149,7 +149,7 @@
       <div><p class="h">Pre-sale (no order yet)</p><p class="v">A missing age signal is <b>requires_buyer_input</b>. The honest answer is “not yet”, not “no”.</p></div>
     </div>
     <div class="flip">
-      <div class="l"><p class="h">At checkout (human reviews)</p><p class="v">A timeout returns <code>QUARANTINE</code>: the sale completes and a live merchant's shipment is held for review. Revenue is never blocked by our downtime.</p></div>
+      <div class="l"><p class="h">At checkout (human reviews)</p><p class="v">The sale may proceed and a live merchant's shipment is held for review; a destination already known to prohibit shipping stays blocked. Revenue is never blocked by our downtime.</p></div>
       <div><p class="h">Pre-sale (nobody reviews)</p><p class="v">A timeout returns <b>retry</b> — the absence of a verdict. There is no path from a failed dependency to a positive answer.</p></div>
     </div>
 
