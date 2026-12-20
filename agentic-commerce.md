@@ -33,7 +33,8 @@ substitutes one for the other is wrong in a way that reaches a regulator.
 ## What changes when there is no human backstop
 
 Our checkout-time engine has a documented, deliberate posture: [fail open](failsafe.html).
-If the engine times out, the sale proceeds and the shipment is held for review. That is correct — a
+If the engine times out, the sale may proceed and a live merchant's shipment is held for
+review; a destination already known to prohibit shipping stays blocked. That is correct — a
 merchant should never lose revenue to *our* downtime, and a person reviews the order
 before anything ships.
 
