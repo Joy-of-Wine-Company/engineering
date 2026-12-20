@@ -206,15 +206,17 @@ is one step away from possible.
 
 ### 2. A timeout is never an approval
 
-At enforcement time the service fails open: a timeout returns an internal verdict of
-`QUARANTINE` but an `effective_verdict` of `PASS`, so the order flows and a human reviews
-it before fulfillment. There is a human backstop, so failing open is safe.
+At enforcement time a timeout never refuses the sale: it returns a verdict of
+`QUARANTINE`. For a live merchant the `effective_verdict` is `QUARANTINE` too, so the sale
+completes, the shipment is held and a human reviews it before fulfillment; a merchant in
+`shadow` or `disabled` mode gets an `effective_verdict` of `PASS` with `would_hold: true`.
+There is a human backstop, so letting the sale complete is safe.
 
 An agent has no such backstop. If an outage returned something an agent paraphrases as
 "eligible", the failure mode is a recommendation to buy a bottle that cannot lawfully be
 delivered — with no one downstream to catch it.
 
-- Enforcement API: timeout → `effective_verdict: PASS`.
+- Enforcement API: timeout → `QUARANTINE`; the sale completes and a live merchant's shipment is held.
 - Pre-sale: timeout → **`retry`**, which is not a verdict.
 
 **An outage never produces `eligible` on this endpoint.** There is no code path from a

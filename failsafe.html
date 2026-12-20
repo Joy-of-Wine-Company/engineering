@@ -110,7 +110,7 @@
     <ul class="receipts">
       <li><b>The fallback floor is load-bearing, not theoretical.</b> In the <a href="./">Five Nines data program</a>, every ZIP we can't verify to ≥99% address-level correctness serves the conservative base on purpose — hundreds of ZIPs choose the safe floor over a plausible-but-unproven local rate.</li>
       <li><b>Corrections prefer the harmless direction.</b> Where independent evidence disagreed with our stored rate, downward corrections shipped on strong evidence while upward moves on thin samples were deferred — raising a rate on clustered samples is the risky direction, so it waits for proof.</li>
-      <li><b>Fail-open is proven, not assumed.</b> The address-level resolver shipped dark behind a flag, with tests asserting fail-open on every miss — including an injected resolver exception — before it ever served a live answer, and a per-merchant gate so enforcement expands only by explicit opt-in.</li>
+      <li><b>Fail-open is proven, not assumed.</b> The address-level resolver shipped dark behind a flag, with tests asserting fail-open on every miss — including an injected resolver exception — before it ever served a live answer, and a per-merchant gate. Since 2026-09-27 that gate is on by default for every merchant, and a merchant can be opted out.</li>
       <li><b>Degradation is a tested surface.</b> Latency SLAs, burst behavior, and circuit breakers are part of the <a href="testing.html">standing test suite</a> — "what does the gate do when it is slow or down" is a first-class test case, not an incident retrospective.</li>
     </ul>
 

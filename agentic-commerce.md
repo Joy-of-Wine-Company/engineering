@@ -47,7 +47,7 @@ underneath them — that a human sees the result — no longer holds.
 | | At checkout (order exists) | Pre-sale (no order yet) |
 |---|---|---|
 | **Missing age signal** | A hard block. The order exists; the safe move is to stop it. | `requires_buyer_input`. The honest answer is "not yet", not "no". |
-| **Timeout** | A permissive verdict flagged for review. Revenue is never blocked by our downtime. | `retry` — the absence of a verdict. No path from a failed dependency to a positive answer. |
+| **Timeout** | `QUARANTINE`: the sale completes and a live merchant's shipment is held for review. Revenue is never blocked by our downtime. | `retry` — the absence of a verdict. No path from a failed dependency to a positive answer. |
 
 ## One status. Five values. Nothing to interpret.
 

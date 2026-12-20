@@ -149,7 +149,7 @@
       <div><p class="h">Pre-sale (no order yet)</p><p class="v">A missing age signal is <b>requires_buyer_input</b>. The honest answer is “not yet”, not “no”.</p></div>
     </div>
     <div class="flip">
-      <div class="l"><p class="h">At checkout (human reviews)</p><p class="v">A timeout returns a permissive verdict flagged for review. Revenue is never blocked by our downtime.</p></div>
+      <div class="l"><p class="h">At checkout (human reviews)</p><p class="v">A timeout returns <code>QUARANTINE</code>: the sale completes and a live merchant's shipment is held for review. Revenue is never blocked by our downtime.</p></div>
       <div><p class="h">Pre-sale (nobody reviews)</p><p class="v">A timeout returns <b>retry</b> — the absence of a verdict. There is no path from a failed dependency to a positive answer.</p></div>
     </div>
 
