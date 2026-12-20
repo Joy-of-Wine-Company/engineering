@@ -101,7 +101,7 @@
     <a class="row" href="timeout.json">
       <p class="k">retry</p>
       <p class="s">No decision was reached — the second inversion</p>
-      <p class="d">Note <code>checks_performed</code> is <b>empty</b>. Nothing was evaluated. The enforcement API fails open here because a human reviews the order; an agent has no such backstop.</p>
+      <p class="d">Note <code>checks_performed</code> is <b>empty</b>. Nothing was evaluated. The enforcement API lets the sale proceed here and holds a live merchant's shipment, because a human reviews the order; an agent has no such backstop.</p>
     </a>
 
     <div class="note"><b>Reading these.</b> Branch on <code>status</code> and nothing else. <code>reason_codes</code> are for logging and optional detail; <code>next_actions</code> tell you what to do next; messages are not stable and should never be parsed. The prefix on a reason code carries meaning — <code>seller_*</code> never generalises to other sellers, <code>destination_*</code> does. See <a href="../docs/verdicts-and-reason-codes.md">verdicts and reason codes</a>.</div>

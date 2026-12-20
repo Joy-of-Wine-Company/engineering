@@ -1,5 +1,5 @@
 {
-  "$comment": "INVERSION 2. The enforcement API fails open on a timeout (QUARANTINE with effective_verdict PASS) because a human reviews the order before fulfillment. An agent has no such backstop, so a timeout is not a verdict at all. Note checks_performed is EMPTY: nothing was evaluated.",
+  "$comment": "INVERSION 2. On a timeout the enforcement API returns QUARANTINE and lets the sale proceed (a live merchant's shipment is held; a shadow or disabled merchant gets effective_verdict PASS with would_hold) because a human reviews the order before fulfillment. An agent has no such backstop, so a timeout is not a verdict at all. Note checks_performed is EMPTY: nothing was evaluated.",
   "case": "timeout",
   "request": {
     "method": "POST",
