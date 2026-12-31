@@ -24,12 +24,14 @@ what it *would* have done without interrupting fulfillment.
 ### Violation types
 
 `state_not_allowed`, `age_not_verified`, `volume_exceeded`, `license_expired`,
-`license_missing`, `carrier_not_allowed`, `dry_county`, `service_timeout`
+`license_missing`, `carrier_not_allowed`, `dry_county`, `address_state_zip_mismatch`,
+`product_class_not_allowed`, `product_class_unsupported`, `service_timeout`
 
 Severities: `hard_block`, `soft_block`, `warning`.
 
-Worth knowing: **every rule violation today is `hard_block`.** `QUARANTINE` is currently
-reachable only through the timeout and error paths, not through any rule.
+Worth knowing: `address_state_zip_mismatch` (the state and the ZIP code disagree), the two
+`product_class_*` types (beer and spirits) and `service_timeout` are `soft_block`, so on
+their own they give `QUARANTINE`. The other types are `hard_block`.
 
 ## Pre-sale (the agent API)
 
@@ -58,7 +60,7 @@ mode to be in.
 | `carrier_not_allowed` | `no_carrier_service` | `ineligible` | `no_carrier_coverage` |
 | `volume_exceeded` | — | `ineligible` | `volume_limit_exceeded` |
 | `age_not_verified` | — | **`requires_buyer_input`** | `age_verification_required` |
-| any `soft_block` | — | `requires_merchant_review` | `manual_review_required` |
+| `address_state_zip_mismatch`, or any other `soft_block` | — | `requires_merchant_review` | `manual_review_required` |
 | `service_timeout` | — | **`retry`** | `upstream_timeout` |
 | (unexpected failure) | — | **`retry`** | `upstream_error` |
 
@@ -88,11 +90,11 @@ jurisdiction, and hides every compliant seller in the results.
 
 ## `checks_performed`
 
-Both APIs report the same six names, in the same fixed order, so a pre-sale decision and a
+Both APIs report the same names, in the same fixed order, so a pre-sale decision and a
 checkout-time decision can be compared directly:
 
 `state_allowed`, `license_valid`, `age_verified`, `volume_limit`, `carrier_allowed`,
-`dry_county`
+`dry_county`, `state_zip_match`
 
 A check absent from the list did not run, and its subject was not evaluated. On `retry`
 the list is empty.

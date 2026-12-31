@@ -126,7 +126,8 @@
                         "age_verified",
                         "volume_limit",
                         "carrier_allowed",
-                        "dry_county"
+                        "dry_county",
+                        "state_zip_match"
                       ],
                       "rule_version": {
                         "destination": "VA",
@@ -151,7 +152,8 @@
                         "age_verified",
                         "volume_limit",
                         "carrier_allowed",
-                        "dry_county"
+                        "dry_county",
+                        "state_zip_match"
                       ],
                       "rule_version": {
                         "destination": "UT",
@@ -182,7 +184,8 @@
                         "age_verified",
                         "volume_limit",
                         "carrier_allowed",
-                        "dry_county"
+                        "dry_county",
+                        "state_zip_match"
                       ],
                       "rule_version": {
                         "destination": "VA",
@@ -213,7 +216,8 @@
                         "age_verified",
                         "volume_limit",
                         "carrier_allowed",
-                        "dry_county"
+                        "dry_county",
+                        "state_zip_match"
                       ],
                       "rule_version": {
                         "destination": "VA",
@@ -430,8 +434,60 @@
           },
           "state": {
             "type": "string",
-            "pattern": "^[A-Z]{2}$",
             "description": "Two-letter code. 50 states plus DC.",
+            "enum": [
+              "AL",
+              "AK",
+              "AZ",
+              "AR",
+              "CA",
+              "CO",
+              "CT",
+              "DE",
+              "DC",
+              "FL",
+              "GA",
+              "HI",
+              "ID",
+              "IL",
+              "IN",
+              "IA",
+              "KS",
+              "KY",
+              "LA",
+              "ME",
+              "MD",
+              "MA",
+              "MI",
+              "MN",
+              "MS",
+              "MO",
+              "MT",
+              "NE",
+              "NV",
+              "NH",
+              "NJ",
+              "NM",
+              "NY",
+              "NC",
+              "ND",
+              "OH",
+              "OK",
+              "OR",
+              "PA",
+              "RI",
+              "SC",
+              "SD",
+              "TN",
+              "TX",
+              "UT",
+              "VT",
+              "VA",
+              "WA",
+              "WV",
+              "WI",
+              "WY"
+            ],
             "examples": [
               "VA"
             ]
@@ -482,7 +538,8 @@
               "sparkling",
               "dessert",
               "fortified",
-              "cider"
+              "cider",
+              "vermouth"
             ]
           }
         }
@@ -493,6 +550,7 @@
           "decision_id",
           "status",
           "reason_codes",
+          "next_actions",
           "checks_performed",
           "checked_at",
           "expires_at"
@@ -572,19 +630,20 @@
       },
       "CheckName": {
         "type": "string",
-        "description": "The six checks the enforcement engine runs, named identically here.",
+        "description": "The checks the enforcement engine runs, named identically here. The list can grow; accept a name you do not know.",
         "enum": [
           "state_allowed",
           "license_valid",
           "age_verified",
           "volume_limit",
           "carrier_allowed",
-          "dry_county"
+          "dry_county",
+          "state_zip_match"
         ]
       },
       "ReasonCode": {
         "type": "string",
-        "description": "Each code maps onto a specific engine check.\n\n- `destination_dtc_prohibited` (ineligible, state_allowed)\n- `seller_not_licensed_for_destination` (ineligible, state_allowed)\n- `seller_license_missing` (ineligible, license_valid)\n- `seller_license_expired` (ineligible, license_valid)\n- `seller_license_inactive` (ineligible, license_valid)\n- `destination_dry_jurisdiction` (ineligible, dry_county)\n- `no_carrier_coverage` (ineligible, carrier_allowed)\n- `volume_limit_exceeded` (ineligible, volume_limit)\n- `age_verification_required` (requires_buyer_input, age_verified)\n- `manual_review_required` (requires_merchant_review; reserved, not emitted in v1)\n- `upstream_timeout` (retry; no checks completed)\n- `upstream_error` (retry; no checks completed)",
+        "description": "Each code maps onto a specific engine check.\n\n- `destination_dtc_prohibited` (ineligible, state_allowed)\n- `seller_not_licensed_for_destination` (ineligible, state_allowed)\n- `seller_license_missing` (ineligible, license_valid)\n- `seller_license_expired` (ineligible, license_valid)\n- `seller_license_inactive` (ineligible, license_valid)\n- `destination_dry_jurisdiction` (ineligible, dry_county)\n- `no_carrier_coverage` (ineligible, carrier_allowed)\n- `volume_limit_exceeded` (ineligible, volume_limit)\n- `age_verification_required` (requires_buyer_input, age_verified)\n- `manual_review_required` (requires_merchant_review; for example the destination's state and ZIP code disagree, state_zip_match)\n- `upstream_timeout` (retry; no checks completed)\n- `upstream_error` (retry; no checks completed)",
         "enum": [
           "destination_dtc_prohibited",
           "seller_not_licensed_for_destination",
@@ -603,7 +662,8 @@
       "NextAction": {
         "type": "object",
         "required": [
-          "type"
+          "type",
+          "description"
         ],
         "properties": {
           "type": {

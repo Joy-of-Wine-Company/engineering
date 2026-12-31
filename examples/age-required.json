@@ -20,7 +20,7 @@
       "next_actions": [
         { "type": "collect_age_verification", "description": "Complete age verification for the buyer, then re-verify with the resulting token." }
       ],
-      "checks_performed": ["state_allowed", "license_valid", "age_verified", "volume_limit", "carrier_allowed", "dry_county"],
+      "checks_performed": ["state_allowed", "license_valid", "age_verified", "volume_limit", "carrier_allowed", "dry_county", "state_zip_match"],
       "rule_version": { "destination": "VA", "version": "2026-07-01" },
       "checked_at": "2026-08-04T14:25:40Z",
       "expires_at": "2026-08-04T14:40:40Z"
