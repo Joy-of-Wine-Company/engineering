@@ -19,7 +19,7 @@
       "status": "ineligible",
       "reason_codes": ["destination_dtc_prohibited"],
       "next_actions": [],
-      "checks_performed": ["state_allowed", "license_valid", "age_verified", "volume_limit", "carrier_allowed", "dry_county"],
+      "checks_performed": ["state_allowed", "license_valid", "age_verified", "volume_limit", "carrier_allowed", "dry_county", "state_zip_match"],
       "rule_version": { "destination": "UT", "version": "2026-07-01" },
       "checked_at": "2026-08-04T14:24:11Z",
       "expires_at": "2026-08-04T14:39:11Z"

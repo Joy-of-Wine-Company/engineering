@@ -5,7 +5,7 @@
 **Availability:** Private beta. Not yet deployed. No base URL is published, and no
 credentials are issued self-serve. Request access at info@joyofwine.co.
 **Version:** v1 (draft)
-**Last updated:** 2026-08-04
+**Last updated:** 2026-12-31
 **Canonical page:** https://joyofwine.co/developers/agentic-commerce
 **OpenAPI:** https://joyofwine.co/openapi/cv-live-presale-v1.json
 
@@ -73,7 +73,7 @@ Content-Type: application/json
 | `items[].quantity` | yes | Positive integer. |
 | `items[].volume_ml` | no | Defaults to `750`. Drives volume-limit arithmetic. |
 | `items[].abv` | no | Percent by volume. |
-| `items[].category` | no | `still`, `sparkling`, `dessert`, `fortified`, `cider`. |
+| `items[].category` | no | `still`, `sparkling`, `dessert`, `fortified`, `cider`, `vermouth`. |
 | `buyer_token` | no | Opaque. Lets the rolling volume limit account for this buyer's prior purchases. Omitting it means volume is evaluated on this basket alone, which can produce an optimistic `eligible`. A **malformed** token is rejected with `422 INVALID_BUYER_TOKEN` rather than ignored — see [Errors](#errors). |
 | `age_verification_token` | no | Opaque proof that age verification has been completed. See [Age verification](#age-verification). |
 
@@ -109,7 +109,8 @@ status codes in [Errors](#errors).
     "age_verified",
     "volume_limit",
     "carrier_allowed",
-    "dry_county"
+    "dry_county",
+    "state_zip_match"
   ],
   "rule_version": {
     "destination": "VA",
@@ -133,11 +134,13 @@ status codes in [Errors](#errors).
 
 ### `checks_performed` values
 
-These are the six checks the enforcement engine runs, named identically so that a
+These are the checks the enforcement engine runs, named identically so that a
 pre-sale decision and a checkout-time decision can be compared directly:
 
 `state_allowed`, `license_valid`, `age_verified`, `volume_limit`, `carrier_allowed`,
-`dry_county`
+`dry_county`, `state_zip_match`
+
+The list can grow. Accept a name you do not know.
 
 ---
 
@@ -171,7 +174,7 @@ the eventual checkout answer share one vocabulary.
 | `no_carrier_coverage` | `ineligible` | `carrier_allowed` | No carrier will lawfully deliver alcohol to that destination. |
 | `volume_limit_exceeded` | `ineligible` | `volume_limit` | The basket would exceed the destination's rolling volume limit for this buyer. |
 | `age_verification_required` | `requires_buyer_input` | `age_verified` | Age verification has not been completed for this buyer. |
-| `manual_review_required` | `requires_merchant_review` | any | The decision was referred to the merchant. Reserved; not emitted in v1. |
+| `manual_review_required` | `requires_merchant_review` | any | The seller needs to review the order. For example, `destination.state` and `destination.postal_code` name different states (`state_zip_match`). |
 | `upstream_timeout` | `retry` | — | A dependency did not answer in time. **No checks were completed.** |
 | `upstream_error` | `retry` | — | An unexpected failure occurred. **No checks were completed.** |
 
