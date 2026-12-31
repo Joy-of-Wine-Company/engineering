@@ -4,12 +4,12 @@
     "title": "Compliance Vine LIVE — Pre-sale Verification",
     "version": "1.0.0-draft",
     "summary": "Seller-specific alcohol compliance decision before payment.",
-    "description": "Read-only pre-sale compliance verification for direct-to-consumer wine.\n\n## Status: draft, not deployed\n\n`POST /api/v1/presale/verify` **is not yet deployed**. This document is published so the contract can be reviewed before it is built. No `servers` block is declared, deliberately — there is no address to call, and publishing a placeholder would invite requests that cannot be served.\n\nAccess is private beta. Credentials are not issued self-serve. Request access at info@joyofwine.co.\n\n## Scope\n\nThe endpoint answers one question: given a specific seller, a destination, and a basket, may this alcohol sale proceed? It is read-only. It never creates an order, reserves inventory, takes payment, calculates tax, or becomes merchant of record. Order creation, payment, fulfillment, tax, risk, and acceptance remain with the merchant.\n\n## Invariants\n\n1. An outage never returns `eligible`. Timeouts and upstream failures return `retry`, which is the absence of a verdict rather than a verdict.\n2. A missing age signal never returns `eligible`. It returns `requires_buyer_input`.\n3. The endpoint is read-only.\n4. A decision is a snapshot, valid until `expires_at` and no longer.\n\n## When this ships\n\nThis file is a hand-authored draft contract. Once the endpoint is deployed, the published specification is generated from the service's route schemas rather than maintained here by hand, so that the contract cannot drift from the implementation.\n\n## Companion documents\n\n- Agent contract, semantics, and safe-paraphrase guidance: https://joyofwine.co/developers/presale-verification.md\n- Canonical page: https://joyofwine.co/developers/agentic-commerce",
-    "termsOfService": "https://joyofwine.co/terms",
+    "description": "Read-only pre-sale compliance verification for direct-to-consumer wine.\n\n## Status: v1, deployed, private beta\n\n`POST /api/v1/presale/verify` is deployed on the Compliance Vine LIVE production gateway and serves authenticated beta integrators. No `servers` block is declared, deliberately — the base URL is issued with credentials rather than published, because an unauthenticated address an agent could call would only produce errors that read as \"this merchant cannot ship\".\n\nAccess is private beta. Credentials are not issued self-serve. Request access at info@compliancevine.com.\n\n## Scope\n\nThe endpoint answers one question: given a specific seller, a destination, and a basket, may this alcohol sale proceed? It is read-only. It never creates an order, reserves inventory, takes payment, calculates tax, or becomes merchant of record. Order creation, payment, fulfillment, tax, risk, and acceptance remain with the merchant.\n\n## Invariants\n\n1. An outage never returns `eligible`. Timeouts and upstream failures return `retry`, which is the absence of a verdict rather than a verdict.\n2. A missing age signal never returns `eligible`. It returns `requires_buyer_input`.\n3. The endpoint is read-only.\n4. A decision is a snapshot, valid until `expires_at` and no longer.\n\n## When this ships\n\nThis file is a hand-authored draft contract. Once the endpoint is deployed, the published specification is generated from the service's route schemas rather than maintained here by hand, so that the contract cannot drift from the implementation.\n\n## Companion documents\n\n- Agent contract, semantics, and safe-paraphrase guidance: https://compliancevine.com/developers/presale-verification.md\n- Canonical page: https://compliancevine.com/developers/agentic-commerce",
+    "termsOfService": "https://compliancevine.com/terms",
     "contact": {
       "name": "Joy of Wine Company",
-      "email": "info@joyofwine.co",
-      "url": "https://joyofwine.co/developers/agentic-commerce"
+      "email": "info@compliancevine.com",
+      "url": "https://compliancevine.com/developers/agentic-commerce"
     },
     "x-status": "draft",
     "x-availability": "private-beta",
@@ -17,7 +17,7 @@
   },
   "externalDocs": {
     "description": "Pre-sale verification agent contract",
-    "url": "https://joyofwine.co/developers/presale-verification.md"
+    "url": "https://compliancevine.com/developers/presale-verification.md"
   },
   "tags": [
     {

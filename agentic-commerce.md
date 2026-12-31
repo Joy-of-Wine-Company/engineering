@@ -139,13 +139,13 @@ is an agent inventing one. The same discipline as
 
 ## Status
 
-**The contract is published; the endpoint is not built.**
-`POST /api/v1/presale/verify` is not deployed, and the OpenAPI document deliberately
-declares no server — there is nothing to call, and a placeholder would only invite
-requests that cannot be served.
+**Deployed, in private beta.** The base URL and credentials for
+`POST /api/v1/presale/verify` are issued on request, so the OpenAPI document deliberately
+declares no server. Current details:
+https://compliancevine.com/developers/agentic-commerce
 
-Publishing in this order is the point: a contract is cheapest to correct before there is
-an implementation defending it. If you are integrating agentic checkout for alcohol and
+The contract was published before the endpoint was built, because a contract is cheapest
+to correct before there is an implementation defending it. If you are integrating agentic checkout for alcohol and
 something here is wrong, that is the most useful thing you can tell us.
 
 ## The closing thought
@@ -169,4 +169,4 @@ make **"I don't know"** a first-class answer that cannot be mistaken for either.
 **Companion memos:** [Distance to Five Nines](./) · [platform architecture](platform.html)
 · [how we test](testing.html) · [fail-safe by design](failsafe.html)
 
-**Contact:** curator@joyofwine.co · [joyofwine.co](https://joyofwine.co)
+**Contact:** curator@joyofwine.co · [compliancevine.com](https://compliancevine.com)

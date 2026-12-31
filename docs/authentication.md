@@ -1,8 +1,7 @@
 # Authentication
 
-**Status:** the pre-sale endpoint is not deployed and credentials for it are not issued
-self-serve. This documents the model so integrators can review it before it exists.
-Access requests: curator@joyofwine.co
+**Status:** the pre-sale endpoint is in private beta. Credentials are issued on request, not
+self-serve. Access requests: info@compliancevine.com
 
 ## Credentials
 
