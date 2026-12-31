@@ -1,13 +1,13 @@
 # Pre-sale verification — agent contract
 
-**Status:** Draft contract. Published for review.
+**Status:** v1 contract. Deployed on the Compliance Vine LIVE production gateway.
 **Endpoint:** `POST /api/v1/presale/verify`
-**Availability:** Private beta. Not yet deployed. No base URL is published, and no
-credentials are issued self-serve. Request access at info@joyofwine.co.
-**Version:** v1 (draft)
+**Availability:** Private beta. The base URL and credentials are issued on request, not
+self-serve and not published. Request access at info@compliancevine.com.
+**Version:** v1
 **Last updated:** 2026-12-31
-**Canonical page:** https://joyofwine.co/developers/agentic-commerce
-**OpenAPI:** https://joyofwine.co/openapi/cv-live-presale-v1.json
+**Canonical page:** https://compliancevine.com/developers/agentic-commerce
+**OpenAPI:** https://compliancevine.com/openapi/cv-live-presale-v1.json
 
 ---
 
@@ -380,7 +380,7 @@ any responsibility off the merchant.
 
 ## Getting access
 
-The endpoint is not deployed. This document is published so the contract can be reviewed
-before it is built, and so integrators can tell us where it is wrong.
+The endpoint is deployed and serving beta integrators. This document was published before
+it was built so the contract could be reviewed first; corrections are still welcome.
 
-Request beta access, or send contract feedback, to **info@joyofwine.co**.
+Request beta access, or send contract feedback, to **info@compliancevine.com**.

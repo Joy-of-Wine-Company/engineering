@@ -29,6 +29,6 @@ specific address, answered before payment.
 
 - [Case study (PDF)](https://joy-of-wine-company.github.io/engineering/compliance-savings-case-study.pdf):
   ~$160K combined first-year labor and software savings for one multi-state shipper.
-- [Joy of Wine Company](https://joyofwine.co): The commercial site.
-- [DTC wine compliance guide](https://joyofwine.co/compliance-guide): Public regulatory
+- [Joy of Wine Company](https://compliancevine.com): The commercial site.
+- [DTC wine compliance guide](https://compliancevine.com/compliance-guide): Public regulatory
   reference for all 50 states and the District of Columbia.

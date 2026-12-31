@@ -14,4 +14,4 @@ Public engineering pages for **Compliance Vine** (Joy of Wine Company Inc.), the
 
 The product source code is private. These pages are the public record of the engineering discipline behind it — internal identifiers, credentials, customers, and infrastructure details are redacted by design.
 
-**Contact:** Christopher Anderson · curator@joyofwine.co · [joyofwine.co](https://joyofwine.co)
+**Contact:** Christopher Anderson · curator@joyofwine.co · [compliancevine.com](https://compliancevine.com)
